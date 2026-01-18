@@ -1,0 +1,35 @@
+spring:
+  # 데이터베이스 연결 설정 [cite: 7, 114]
+  datasource:
+    url: jdbc:mysql://localhost:3306/mediq?serverTimezone=Asia/Seoul&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA 및 Hibernate 설정 [cite: 96, 115]
+  jpa:
+    hibernate:
+      ddl-auto: update # 엔티티 변경 시 테이블 구조를 자동으로 갱신합니다.
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# 서버 포트 설정
+server:
+  port: 8080
+
+# --- 여기 아래에 JWT 설정을 추가합니다 ---
+jwt:
+  # 32자 이상의 보안 키를 입력하세요.
+  secret: your-very-secret-key-at-least-32-characters-long-mediq
+  # Access Token 유효 시간: 1시간 (3600000ms)
+  access-token-expiration: 3600000
+  # Refresh Token 유효 시간: 14일 (1209600000ms)
+  refresh-token-expiration: 1209600000
